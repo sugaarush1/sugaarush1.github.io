@@ -1,0 +1,24 @@
+---
+import { site } from '../site.config';
+import { url } from '../lib/posts';
+
+interface Props {
+  active: 'all' | 'technical' | 'thesis';
+}
+const { active } = Astro.props;
+const items = [
+  { key: 'all', label: 'All', href: url('/finance/') },
+  { key: 'technical', label: site.financeCategories.technical.label, href: url(`/finance/${site.financeCategories.technical.path}/`) },
+  { key: 'thesis', label: site.financeCategories.thesis.label, href: url(`/finance/${site.financeCategories.thesis.path}/`) },
+];
+---
+
+<nav class="chips" aria-label="Finance categories">
+  {
+    items.map((i) => (
+      <a href={i.href} class:list={['chip', { active: active === i.key }]} aria-current={active === i.key ? 'page' : undefined}>
+        {i.label}
+      </a>
+    ))
+  }
+</nav>

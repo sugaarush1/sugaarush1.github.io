@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Feed from '../../components/Feed.astro';
+import { site } from '../../site.config';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts('engineering');
+const s = site.sections.engineering;
+---
+
+<BaseLayout title={s.title} description={s.dek} section="engineering">
+  <div class="wrap">
+    <SectionHeader eyebrow="Latest work" title={s.title} dek={s.dek} count={posts.length} />
+    <Feed posts={posts} />
+  </div>
+</BaseLayout>

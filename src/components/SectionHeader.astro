@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  dek: string;
+  count?: number;
+}
+const { eyebrow, title, dek, count } = Astro.props;
+---
+
+<header class="section-head">
+  <p class="eyebrow mono">
+    <span class="eyebrow-bar" aria-hidden="true"></span>{eyebrow}
+    {typeof count === 'number' && <span class="eyebrow-count">{String(count).padStart(2, '0')} entries</span>}
+  </p>
+  <h1 class="section-title">{title}</h1>
+  <p class="section-dek">{dek}</p>
+  <slot />
+</header>

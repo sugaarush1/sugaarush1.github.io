@@ -1,0 +1,27 @@
+---
+import Card from './Card.astro';
+import type { AnyPost } from '../lib/posts';
+
+interface Props {
+  posts: AnyPost[];
+}
+const { posts } = Astro.props;
+const [lead, ...rest] = posts;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="empty">Nothing here yet — check back soon.</p>
+  ) : (
+    <div class="feed">
+      <Card post={lead} variant="lead" />
+      {rest.length > 0 && (
+        <div class="grid">
+          {rest.map((p) => (
+            <Card post={p} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

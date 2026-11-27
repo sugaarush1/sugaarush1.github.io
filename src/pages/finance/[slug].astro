@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('finance');
+  return posts.map((post) => {
+    const same = posts.filter((p) => p.id !== post.id && p.data.category === post.data.category);
+    const other = posts.filter((p) => p.id !== post.id && p.data.category !== post.data.category);
+    return {
+      params: { slug: post.id },
+      props: { post, related: [...same, ...other].slice(0, 3) },
+    };
+  });
+}
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+---
+
+<ArticleLayout post={post} related={related}>
+  <Content />
+</ArticleLayout>

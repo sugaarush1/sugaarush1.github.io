@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import { site } from '../site.config';
+import { getPosts, url } from '../lib/posts';
+
+const eng = await getPosts('engineering');
+const fin = await getPosts('finance');
+const columns = [
+  { key: 'engineering', posts: eng },
+  { key: 'finance', posts: fin },
+] as const;
+---
+
+<BaseLayout>
+  <section class="wrap hero">
+    <p class="eyebrow mono"><span class="eyebrow-bar" aria-hidden="true"></span>{site.tagline}</p>
+    <h1 class="hero-title">
+      Building things <em>&amp;</em> understanding what they’re worth.
+    </h1>
+    <p class="hero-intro">{site.intro}</p>
+  </section>
+
+  <section class="wrap desks">
+    {
+      columns.map(({ key, posts }) => {
+        const [lead, ...more] = posts;
+        return (
+          <div class={`desk is-${key}`}>
+            <div class="desk-head">
+              <h2 class="desk-title">{site.sections[key].title}</h2>
+              <a class="desk-all mono" href={url(`/${key}/`)}>
+                View all {posts.length} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p class="desk-dek">{site.sections[key].dek}</p>
+            {lead && <Card post={lead} />}
+            {more.length > 0 && (
+              <div class="desk-list">
+                {more.slice(0, 3).map((p) => (
+                  <Card post={p} variant="compact" />
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })
+    }
+  </section>
+</BaseLayout>

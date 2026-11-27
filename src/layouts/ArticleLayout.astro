@@ -1,0 +1,87 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Card from '../components/Card.astro';
+import { site } from '../site.config';
+import { url, kicker, formatDate, readingTime, type AnyPost } from '../lib/posts';
+
+interface Props {
+  post: AnyPost;
+  related: AnyPost[];
+}
+const { post, related } = Astro.props;
+const { title, description, image, imageAlt, date, tags, links } = post.data;
+const section = post.collection;
+const sectionTitle = site.sections[section].title;
+const ticker = post.collection === 'finance' ? post.data.ticker : undefined;
+---
+
+<BaseLayout title={title} description={description} section={section} image={image}>
+  <article class="article">
+    <header class="wrap article-head">
+      <a class="back mono" href={url(`/${section}/`)}><span aria-hidden="true">←</span> {sectionTitle}</a>
+      <p class="eyebrow mono">
+        <span class="eyebrow-bar" aria-hidden="true"></span>{kicker(post)}
+        {ticker && <span class="ticker">{ticker}</span>}
+      </p>
+      <h1 class="article-title">{title}</h1>
+      <p class="article-dek">{description}</p>
+      <p class="article-meta mono">
+        <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(post.body)}</span>
+      </p>
+    </header>
+
+    <figure class="wrap article-hero">
+      <img src={url(image)} alt={imageAlt ?? ''} />
+      {imageAlt && <figcaption>{imageAlt}</figcaption>}
+    </figure>
+
+    <div class="wrap article-grid">
+      <aside class="article-aside">
+        {
+          tags.length > 0 && (
+            <div class="aside-block">
+              <p class="aside-label mono">Tags</p>
+              <ul class="tag-list">
+                {tags.map((t) => <li class="tag">{t}</li>)}
+              </ul>
+            </div>
+          )
+        }
+        {
+          links.length > 0 && (
+            <div class="aside-block">
+              <p class="aside-label mono">Links</p>
+              <ul class="link-list">
+                {links.map((l) => (
+                  <li>
+                    <a href={l.url} target="_blank" rel="noopener">
+                      {l.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="wrap related">
+        <h2 class="related-title">More from {sectionTitle}</h2>
+        <div class="grid">
+          {related.map((p) => (
+            <Card post={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

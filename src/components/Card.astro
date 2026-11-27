@@ -1,0 +1,38 @@
+---
+import { postUrl, kicker, formatDate, url, type AnyPost } from '../lib/posts';
+
+interface Props {
+  post: AnyPost;
+  variant?: 'lead' | 'default' | 'compact';
+  showSection?: boolean;
+}
+const { post, variant = 'default', showSection = false } = Astro.props;
+const { title, description, image, imageAlt, date } = post.data;
+const HeadingTag = variant === 'lead' ? 'h2' : 'h3';
+---
+
+<article class:list={['card', `card-${variant}`, `is-${post.collection}`]}>
+  <a class="card-link" href={postUrl(post)}>
+    {
+      variant !== 'compact' && (
+        <div class="card-media">
+          <img src={url(image)} alt={imageAlt ?? ''} loading={variant === 'lead' ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      )
+    }
+    <div class="card-body">
+      <p class="meta">
+        {showSection && <span class="meta-section">{post.collection === 'engineering' ? 'Engineering' : 'Finance'}</span>}
+        <span class="meta-kicker">{kicker(post)}</span>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </p>
+      <HeadingTag class="card-title">{title}</HeadingTag>
+      {variant !== 'compact' && <p class="card-desc">{description}</p>}
+      {variant !== 'compact' && (
+        <span class="card-more">
+          Read more <span aria-hidden="true">→</span>
+        </span>
+      )}
+    </div>
+  </a>
+</article>

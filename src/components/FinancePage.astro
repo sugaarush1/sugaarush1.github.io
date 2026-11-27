@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from './SectionHeader.astro';
+import Feed from './Feed.astro';
+import FinanceFilter from './FinanceFilter.astro';
+import { site } from '../site.config';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  category: 'all' | 'technical' | 'thesis';
+}
+const { category } = Astro.props;
+const all = await getPosts('finance');
+const posts = category === 'all' ? all : all.filter((p) => p.data.category === category);
+const s = site.sections.finance;
+const label = category === 'all' ? s.title : site.financeCategories[category].label;
+---
+
+<BaseLayout title={label} description={s.dek} section="finance">
+  <div class="wrap">
+    <SectionHeader eyebrow="Latest work" title={s.title} dek={s.dek} count={posts.length}>
+      <FinanceFilter active={category} />
+    </SectionHeader>
+    <Feed posts={posts} />
+  </div>
+</BaseLayout>
