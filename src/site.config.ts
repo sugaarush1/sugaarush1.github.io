@@ -1,14 +1,14 @@
 // Edit this file to change your name, intro text and links.
 export const site = {
-  name: 'Your Name',
-  initials: 'YN',
-  tagline: 'Engineer & investor',
+  name: 'Aarush Patil',
+  initials: 'AP',
+  tagline: 'Engineering and Economics',
   intro:
     'I build hardware and software, and I study markets. This is a running log of what I’m working on — projects, models and investment write-ups.',
-  email: 'you@example.com',
+  email: 'patilsaarush@gmail.com',
   links: [
-    { label: 'GitHub', url: 'https://github.com/' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/' },
+    { label: 'GitHub', url: 'https://github.com/sugaarush1' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aarush-patil-585257310/' },
   ],
   sections: {
     engineering: {
