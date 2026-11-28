@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Word drafts stay on your computer; only the imported post is published
+drafts/*
+!drafts/README.md

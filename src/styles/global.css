@@ -355,6 +355,13 @@ body[data-section='home'] .hero .eyebrow { color: var(--ink-2); }
   font-style: italic; font-size: 24px; line-height: 1.45; color: var(--ink-2);
 }
 .prose img { border-radius: var(--radius); margin-block: 1.6em; }
+.prose p:has(> img:only-child) + .caption,
+.prose img + .caption { margin-top: -1.1em; }
+.prose .caption {
+  font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--ink-3);
+  padding-left: 12px; border-left: 2px solid var(--accent);
+}
+.prose sup, .prose sub { font-size: 0.7em; line-height: 0; }
 .prose code { font-family: var(--mono); font-size: 0.78em; padding: 2px 6px; border-radius: 3px; background: var(--accent-soft); }
 .prose pre { font-size: 14px; line-height: 1.6; padding: 20px; border-radius: var(--radius); overflow-x: auto; }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
