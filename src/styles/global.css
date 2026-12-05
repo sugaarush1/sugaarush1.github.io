@@ -391,3 +391,11 @@ body[data-section='home'] .hero .eyebrow { color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Section-only nav (each section is standalone; no links to other sections) */
+.section-nav { display: flex; gap: 4px; }
+.section-nav-link {
+  padding: 7px 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink-2);
+}
+.section-nav-link:hover, .section-nav-link.active { color: var(--ink); }

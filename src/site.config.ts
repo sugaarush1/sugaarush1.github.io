@@ -13,10 +13,14 @@ export const site = {
   sections: {
     engineering: {
       title: 'Engineering',
+      tagline: 'Engineering',
+      navLabel: 'Projects',
       dek: 'Robotics, embedded systems, CAD and software — what I built, how it works, and what I learned.',
     },
     finance: {
       title: 'Finance',
+      tagline: 'Finance',
+      navLabel: 'Work',
       dek: 'Quantitative tools I’ve built and the investment theses behind the companies I follow.',
     },
   },
