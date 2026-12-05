@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Engineering section: Apple-style design
+   Imported only by engineering pages, and scoped to body[data-section='engineering']
+   so it never affects the home page or the finance section.
+   Principles: system type with size-specific tracking, generous whitespace,
+   translucent chrome, rounded tiles, instant press feedback, restrained motion,
+   and reduced-motion / reduced-transparency / high-contrast fallbacks.
+   ========================================================================== */
+
+html body[data-section='engineering'] {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --ink-3: #86868b;
+  --rule: #d2d2d7;
+  --rule-strong: #d2d2d7;
+  --apple-accent: #0066cc;
+  --accent: var(--apple-accent);
+  --accent-soft: #e8f0fb;
+  --chrome: rgba(255, 255, 255, 0.72);
+  --tile-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --tile-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 24px 48px rgba(0, 0, 0, 0.1);
+
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 18px;
+  --wrap: 1080px;
+  --spring: cubic-bezier(0.25, 1, 0.5, 1); /* critically damped feel, no overshoot */
+
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  background: var(--bg);
+  color: var(--ink);
+  font-optical-sizing: auto;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body[data-section='engineering'] {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --ink: #f5f5f7;
+    --ink-2: #a1a1a6;
+    --ink-3: #86868b;
+    --rule: #424245;
+    --rule-strong: #424245;
+    --apple-accent: #2997ff;
+    --accent: var(--apple-accent);
+    --accent-soft: #0b2a4a;
+    --chrome: rgba(22, 22, 23, 0.72);
+    --tile-shadow: none;
+    --tile-shadow-hover: 0 0 0 1px #424245;
+  }
+}
+:root[data-theme='dark'] body[data-section='engineering'] {
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a6;
+  --ink-3: #86868b;
+  --rule: #424245;
+  --rule-strong: #424245;
+  --apple-accent: #2997ff;
+    --accent: var(--apple-accent);
+  --accent-soft: #0b2a4a;
+  --chrome: rgba(22, 22, 23, 0.72);
+  --tile-shadow: none;
+  --tile-shadow-hover: 0 0 0 1px #424245;
+}
+
+/* Cards carry .is-engineering, which sets the old section accent; use the blue instead. */
+body[data-section='engineering'] .is-engineering { --accent: var(--apple-accent); }
+
+body[data-section='engineering'] ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; }
+body[data-section='engineering'] :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- Translucent nav bar ---------- */
+body[data-section='engineering'] .site-header {
+  background: var(--chrome);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0;
+  box-shadow: none;
+}
+body[data-section='engineering'] .header-inner { height: 52px; gap: 20px; }
+body[data-section='engineering'] .brand-mark {
+  width: 26px; height: 26px; font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0; background: var(--ink); color: var(--bg);
+}
+body[data-section='engineering'] .brand-name {
+  font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.022em;
+}
+body[data-section='engineering'] .section-nav-link {
+  padding: 6px 10px; font-size: 12px; font-weight: 400; letter-spacing: -0.01em;
+  color: var(--ink); opacity: 0.8; transition: opacity 0.2s ease;
+}
+body[data-section='engineering'] .section-nav-link:hover,
+body[data-section='engineering'] .section-nav-link.active { opacity: 1; }
+body[data-section='engineering'] .theme-toggle {
+  width: 32px; height: 32px; border: 0; background: transparent; color: var(--ink); opacity: 0.8;
+  transition: opacity 0.2s ease, transform 100ms ease-out;
+}
+body[data-section='engineering'] .theme-toggle:hover { opacity: 1; }
+body[data-section='engineering'] .theme-toggle:active { transform: scale(0.92); }
+
+/* ---------- Shared type ---------- */
+body[data-section='engineering'] .eyebrow {
+  font-family: var(--sans); font-size: 17px; font-weight: 600; letter-spacing: -0.022em;
+  text-transform: none; color: var(--ink-2); gap: 12px;
+}
+body[data-section='engineering'] .eyebrow-bar { display: none; }
+body[data-section='engineering'] .eyebrow-count { margin-left: 0; font-weight: 400; color: var(--ink-3); }
+body[data-section='engineering'] .eyebrow-count::before { content: '·'; margin-right: 12px; }
+
+/* ---------- Section hero ---------- */
+body[data-section='engineering'] .section-head {
+  text-align: center; border-bottom: 0; margin-bottom: clamp(40px, 6vw, 72px);
+  padding-top: clamp(64px, 11vw, 140px); padding-bottom: 0;
+}
+body[data-section='engineering'] .section-head .eyebrow { justify-content: center; }
+body[data-section='engineering'] .section-title {
+  margin-top: 12px;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(56px, 9vw, 96px); line-height: 1.05; letter-spacing: -0.035em;
+}
+body[data-section='engineering'] .section-dek {
+  margin: 20px auto 0; max-width: 34ch;
+  font-size: clamp(21px, 2.2vw, 28px); line-height: 1.25; font-weight: 400; letter-spacing: -0.015em;
+  color: var(--ink-2); text-wrap: balance;
+}
+
+/* ---------- Tiles (cards) ---------- */
+body[data-section='engineering'] .feed { padding-bottom: clamp(80px, 10vw, 140px); }
+body[data-section='engineering'] .grid { gap: 24px; }
+body[data-section='engineering'] .feed .grid { margin-top: 24px; padding-top: 0; border-top: 0; }
+
+body[data-section='engineering'] .card { height: 100%; }
+body[data-section='engineering'] .card-link {
+  gap: 0; height: 100%;
+  background: var(--surface); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--tile-shadow);
+  transition: transform 0.5s var(--spring), box-shadow 0.5s var(--spring);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  body[data-section='engineering'] .card-link:hover { transform: translateY(-4px); box-shadow: var(--tile-shadow-hover); }
+}
+/* Instant feedback on press */
+body[data-section='engineering'] .card-link:active {
+  transform: scale(0.98); transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+}
+body[data-section='engineering'] .card-media { border-radius: 0; background: var(--surface-2); }
+body[data-section='engineering'] .card-media::after { display: none; }
+body[data-section='engineering'] .card-media img { transition: transform 0.8s var(--spring); }
+body[data-section='engineering'] .card-link:hover .card-media img { transform: scale(1.03); }
+
+body[data-section='engineering'] .card-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
+body[data-section='engineering'] .meta {
+  font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: -0.01em;
+  text-transform: none; color: var(--ink-3); gap: 4px 10px;
+}
+body[data-section='engineering'] .meta-kicker { color: var(--ink-2); font-weight: 600; }
+body[data-section='engineering'] .card-title {
+  margin-top: 8px; font-family: var(--display); font-weight: 600;
+  font-size: 24px; line-height: 1.17; letter-spacing: -0.025em;
+}
+body[data-section='engineering'] .card-link:hover .card-title { text-decoration: none; }
+body[data-section='engineering'] .card-desc {
+  margin-top: 8px; font-size: 15px; line-height: 1.47; letter-spacing: -0.016em; color: var(--ink-2);
+}
+body[data-section='engineering'] .card-more {
+  margin-top: auto; padding-top: 16px; font-size: 15px; font-weight: 400; letter-spacing: -0.016em; color: var(--accent);
+}
+body[data-section='engineering'] .card-link:hover .card-more { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Lead tile: full-width feature */
+body[data-section='engineering'] .card-lead .card-link {
+  grid-template-columns: 1.3fr 1fr; gap: 0; align-items: stretch; border-radius: 28px;
+}
+body[data-section='engineering'] .card-lead .card-media { aspect-ratio: auto; min-height: 100%; }
+body[data-section='engineering'] .card-lead .card-media img { position: absolute; inset: 0; }
+body[data-section='engineering'] .card-lead .card-body { padding: clamp(28px, 4vw, 56px); justify-content: center; }
+body[data-section='engineering'] .card-lead .card-title {
+  margin-top: 12px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em;
+}
+body[data-section='engineering'] .card-lead .card-desc { font-size: 19px; line-height: 1.42; margin-top: 16px; }
+body[data-section='engineering'] .card-lead .card-more { margin-top: 0; padding-top: 24px; font-size: 17px; }
+@media (max-width: 860px) {
+  body[data-section='engineering'] .card-lead .card-media { aspect-ratio: 16 / 10; min-height: 0; }
+  body[data-section='engineering'] .card-lead .card-link { grid-template-columns: 1fr; border-radius: var(--radius); }
+}
+
+/* ---------- Article ---------- */
+body[data-section='engineering'] .article-head { max-width: 820px; text-align: center; padding-top: clamp(40px, 7vw, 88px); }
+body[data-section='engineering'] .back {
+  margin-bottom: 32px; font-family: var(--sans); font-size: 14px; letter-spacing: -0.016em;
+  text-transform: none; color: var(--accent);
+}
+body[data-section='engineering'] .back:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
+body[data-section='engineering'] .article-head .eyebrow { justify-content: center; font-size: 14px; }
+body[data-section='engineering'] .article-title {
+  margin-top: 12px; font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 6vw, 64px); line-height: 1.06; letter-spacing: -0.035em;
+}
+body[data-section='engineering'] .article-dek {
+  margin: 20px auto 0; max-width: 36ch; font-family: var(--sans);
+  font-size: clamp(19px, 2vw, 24px); line-height: 1.33; letter-spacing: -0.015em; color: var(--ink-2);
+}
+body[data-section='engineering'] .article-meta {
+  justify-content: center; margin-top: 20px; font-family: var(--sans);
+  font-size: 14px; letter-spacing: -0.016em; text-transform: none; color: var(--ink-3);
+}
+
+body[data-section='engineering'] .article-hero { max-width: 1180px; margin-top: clamp(40px, 6vw, 64px); }
+body[data-section='engineering'] .article-hero img { border-radius: 28px; background: var(--surface); }
+body[data-section='engineering'] .article-hero figcaption {
+  text-align: center; font-size: 14px; letter-spacing: -0.016em; color: var(--ink-3);
+}
+
+/* Single reading column; tags and links sit below the body */
+body[data-section='engineering'] .article-grid {
+  max-width: 740px; grid-template-columns: minmax(0, 1fr); gap: 48px;
+  padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(64px, 8vw, 112px);
+}
+body[data-section='engineering'] .article-aside {
+  position: static; order: 2; padding: 28px; border-radius: var(--radius);
+  background: var(--surface); border-top: 0;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;
+}
+body[data-section='engineering'] .article-aside:empty { display: none; }
+body[data-section='engineering'] .aside-label {
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
+  text-transform: none; color: var(--ink-3);
+}
+body[data-section='engineering'] .tag {
+  padding: 5px 12px; background: var(--surface-2); color: var(--ink); font-size: 13px; letter-spacing: -0.01em;
+}
+body[data-section='engineering'] .link-list a { color: var(--accent); font-weight: 400; font-size: 17px; }
+
+body[data-section='engineering'] .prose {
+  font-family: var(--sans); font-size: 19px; line-height: 1.58; letter-spacing: -0.02em; color: var(--ink);
+}
+body[data-section='engineering'] .prose > * + * { margin-top: 1em; }
+body[data-section='engineering'] .prose h2 {
+  font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.12; letter-spacing: -0.03em; margin-top: 2em;
+}
+body[data-section='engineering'] .prose h3 {
+  font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.025em; margin-top: 1.8em;
+}
+body[data-section='engineering'] .prose em { color: var(--ink-2); }
+body[data-section='engineering'] .prose a { color: var(--accent); text-decoration: none; }
+body[data-section='engineering'] .prose a:hover { text-decoration: underline; text-underline-offset: 3px; }
+body[data-section='engineering'] .prose li::marker { color: var(--ink-3); }
+body[data-section='engineering'] .prose blockquote {
+  padding-left: 0; border-left: 0; text-align: center; font-style: normal;
+  font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink);
+  margin-block: 1.6em;
+}
+body[data-section='engineering'] .prose img { border-radius: var(--radius); }
+body[data-section='engineering'] .prose .caption {
+  font-family: var(--sans); font-size: 14px; letter-spacing: -0.016em; padding-left: 0; border-left: 0; text-align: center; color: var(--ink-3);
+}
+body[data-section='engineering'] .prose code {
+  font-family: var(--mono); font-size: 0.82em; letter-spacing: 0; background: var(--surface); border-radius: 6px;
+}
+body[data-section='engineering'] .prose pre { background: var(--surface) !important; border-radius: 14px; letter-spacing: 0; }
+body[data-section='engineering'] .prose table { font-family: var(--sans); letter-spacing: -0.016em; }
+body[data-section='engineering'] .prose th {
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: -0.01em; text-transform: none;
+}
+
+/* ---------- Related ---------- */
+body[data-section='engineering'] .related {
+  max-width: none; border-top: 0; background: var(--surface);
+  padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(64px, 9vw, 120px);
+}
+body[data-section='engineering'] .related > * { max-width: calc(var(--wrap) - 2 * var(--gutter)); margin-inline: auto; }
+body[data-section='engineering'] .related-title {
+  font-family: var(--display); font-weight: 600; font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.03em; text-align: center; margin-bottom: 40px;
+}
+body[data-section='engineering'] .related .card-link { background: var(--surface-2); }
+
+/* ---------- Footer ---------- */
+body[data-section='engineering'] .site-footer { background: var(--surface); border-top: 0; padding-block: 24px 32px; }
+body[data-section='engineering'] .related + .site-footer,
+body[data-section='engineering'] main:has(.related) + .site-footer { border-top: 1px solid var(--rule); }
+body[data-section='engineering'] .footer-inner { gap: 12px 32px; font-size: 12px; }
+body[data-section='engineering'] .footer-name { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+body[data-section='engineering'] .footer-tag { font-size: 12px; color: var(--ink-3); }
+body[data-section='engineering'] .footer-links a { font-size: 12px; color: var(--ink-2); }
+body[data-section='engineering'] .footer-copy { font-family: var(--sans); font-size: 12px; }
+
+/* ---------- Accessibility preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-section='engineering'] .card-link,
+  body[data-section='engineering'] .card-link:hover,
+  body[data-section='engineering'] .card-link:active,
+  body[data-section='engineering'] .card-link:hover .card-media img { transform: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body[data-section='engineering'] .site-header {
+    background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+@media (prefers-contrast: more) {
+  body[data-section='engineering'] { --ink-2: var(--ink); --ink-3: var(--ink); }
+  body[data-section='engineering'] .site-header { background: var(--bg); border-bottom: 1px solid var(--ink); }
+  body[data-section='engineering'] .card-link { box-shadow: 0 0 0 1px var(--ink); }
+}
