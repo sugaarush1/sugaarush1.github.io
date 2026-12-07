@@ -1,6 +1,7 @@
 ---
 title: "Investment thesis: Example Co."
 date: 2026-10-28
+draft: true
 description: "Why I think the market underestimates the margin expansion in Example Co.'s services segment over the next three years. Placeholder write-up."
 image: /images/placeholders/thesis-example-co.svg
 imageAlt: "Placeholder cover image"

@@ -1,6 +1,7 @@
 ---
 title: "What rate cuts mean for regional bank margins"
 date: 2026-07-30
+draft: true
 description: "A look at deposit betas, asset repricing and why net interest margins may not move the way headlines suggest. Placeholder write-up."
 image: /images/placeholders/rates-regional-banks.svg
 imageAlt: "Placeholder cover image"
