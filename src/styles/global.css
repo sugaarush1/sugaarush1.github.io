@@ -325,6 +325,11 @@ body[data-section='home'] .hero .eyebrow { color: var(--ink-2); }
 .article-hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
 .article-hero figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
 
+/* Finance covers are real charts: show the whole chart (no crop) on a white panel that matches
+   the chart background, on cards and at the top of the article. SVG placeholders still fill the frame. */
+.is-finance .card-media img:not([src$='.svg']) { object-fit: contain; background: #fff; }
+body[data-section='finance'] .article-hero img { aspect-ratio: auto; max-height: 85vh; object-fit: contain; }
+
 .article-grid {
   display: grid; grid-template-columns: 220px minmax(0, 680px); gap: clamp(32px, 6vw, 96px);
   padding-top: 56px; padding-bottom: 80px;

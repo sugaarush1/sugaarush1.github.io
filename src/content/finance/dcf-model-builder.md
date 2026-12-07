@@ -1,6 +1,7 @@
 ---
 title: "An automated DCF model builder in Python"
 date: 2026-11-18
+draft: true
 description: "Pulls filings, projects free cash flow from editable assumptions, and outputs a valuation range with sensitivity tables. Placeholder post."
 image: /images/placeholders/dcf-model-builder.svg
 imageAlt: "Placeholder cover image"

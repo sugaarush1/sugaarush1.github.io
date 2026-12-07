@@ -1,6 +1,7 @@
 ---
 title: "An interactive options pricing and Greeks visualizer"
 date: 2026-05-19
+draft: true
 description: "A web tool that prices options with Black-Scholes and a binomial tree, and shows how the Greeks shift as you move spot, vol and time. Placeholder post."
 image: /images/placeholders/options-pricing-visualizer.svg
 imageAlt: "Placeholder cover image"

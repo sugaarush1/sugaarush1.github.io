@@ -1,9 +1,9 @@
 ---
 title: "fgsent: a daily fear / greed reading of the US stock market"
-date: 2026-12-07
+date: 2026-11-15
 description: "A Python tool that combines free options, credit, trend, futures-positioning and news data into one 0–100 score and a fear / flat / greed state for the S&P 500, backtested over 1987–2026 against simple baselines."
-image: /images/fgsent/cover.svg
-imageAlt: "S&P 500 on a log scale, shaded by fgsent's daily fear and greed states, 1987–2026"
+image: /images/fgsent/01_spx_states.png
+imageAlt: "The S&P 500 on a log scale, shaded by fgsent's daily state, with the 0–100 score underneath, 1987–2026."
 category: technical
 tags: [Python, pandas, Time Series, Backtesting, Market Sentiment]
 links: []
@@ -37,9 +37,7 @@ The score measures mood from several independent angles, each compared with its 
 5. **Combine**: average within each family, then across families with equal weight, then rank against the last five years to get a 0–100 score.
 6. **Classify with hysteresis**: fear starts after 2 days below 20 and ends only above 35, with a 5-day minimum hold. Greed mirrors it at 80/65.
 
-![S&P 500 with fgsent states and score, 1987–2026](/images/fgsent/01_spx_states.png)
-
-<p class="caption">The S&P 500 on a log scale, shaded by the daily state, with the 0–100 score underneath.</p>
+The chart at the top of this page is the result over the whole backtest: red shading for fear, blue for greed.
 
 ## Key engineering decisions
 

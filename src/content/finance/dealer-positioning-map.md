@@ -1,9 +1,9 @@
 ---
 title: "Dealer Positioning Map: gamma, vanna and charm from free options data"
-date: 2026-12-07
+date: 2026-06-15
 description: "A Python and Streamlit tool that turns free Yahoo Finance option chains into maps of where options dealers' hedging pressure sits, by strike and expiry, using its own pricing engine."
-image: /images/dealer-positioning-map/cover.svg
-imageAlt: "Total dealer gamma across hypothetical SPX levels, 25 and 30 Nov 2026 positions"
+image: /images/dealer-positioning-map/03_spx_gamma_profile.png
+imageAlt: "Total dealer gamma if SPX moved, from each day's positions. Spot sat below the gamma flip on 25 Nov (dealers short gamma) and above it on 30 Nov (long gamma)."
 category: technical
 tags: [Python, Options Pricing, Quant, Streamlit, NumPy]
 links: []
@@ -65,9 +65,7 @@ units = (df["sign"] * df["open_interest"] * 100.0).to_numpy()[None, :]
 return np.nansum(g * units, axis=1) * S[:, 0] ** 2 * 0.01
 ```
 
-![Gamma flip curves](/images/dealer-positioning-map/03_spx_gamma_profile.png)
-
-<p class="caption">Total dealer gamma if SPX moved, from each day's positions. Spot sat below the flip on 25 Nov (short gamma) and above it on 30 Nov (long gamma).</p>
+The chart at the top of this page is that curve for two days of positions: where it crosses zero is the gamma flip.
 
 **Building history.** On the first dashboard load of each trading day, a background thread saves a compressed parquet snapshot of every watchlist ticker, which powers day-over-day changes on the ladder.
 

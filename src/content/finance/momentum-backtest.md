@@ -1,6 +1,7 @@
 ---
 title: "Backtesting a cross-sectional momentum strategy"
 date: 2026-09-12
+draft: true
 description: "Twelve-minus-one momentum on large-cap U.S. equities, with transaction costs, turnover limits and an honest look at drawdowns. Placeholder post."
 image: /images/placeholders/momentum-backtest.svg
 imageAlt: "Placeholder cover image"
