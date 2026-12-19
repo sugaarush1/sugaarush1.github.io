@@ -1,7 +1,7 @@
 /* ==========================================================================
    Engineering section: Apple-style design
    Imported only by engineering pages, and scoped to body[data-section='engineering']
-   so it never affects the home page or the finance section.
+   so it never affects the home page or the economics section.
    Principles: system type with size-specific tracking, generous whitespace,
    translucent chrome, rounded tiles, instant press feedback, restrained motion,
    and reduced-motion / reduced-transparency / high-contrast fallbacks.

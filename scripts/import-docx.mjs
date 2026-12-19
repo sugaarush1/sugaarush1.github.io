@@ -6,8 +6,8 @@
  *   npm run import -- "path\to\file.docx"  -> import a specific file
  *
  * Options (all optional — you'll be asked for anything that's needed):
- *   --section engineering|finance
- *   --category technical|thesis   (finance only)
+ *   --section engineering|economics
+ *   --category technical|thesis   (economics only)
  *   --slug my-post-url            (default: made from the title)
  *   --title "Post title"          (default: the Title line in the doc)
  *   --date 2026-12-01             (default: today)
@@ -220,13 +220,13 @@ if (topImage) {
 
 // ---------------------------------------------------------------- section / category / slug
 let section = opts.section?.toLowerCase();
-if (section && !['engineering', 'finance'].includes(section)) fail('--section must be engineering or finance');
+if (section && !['engineering', 'economics'].includes(section)) fail('--section must be engineering or economics');
 if (!section) {
-  const a = (await ask(`\n${c.bold('Section?')}  (e) Engineering   (f) Finance : `)).toLowerCase();
-  section = a.startsWith('f') ? 'finance' : a.startsWith('e') ? 'engineering' : fail('Please choose e or f (or pass --section).');
+  const a = (await ask(`\n${c.bold('Section?')}  (g) Engineering   (c) Economics : `)).toLowerCase();
+  section = a.startsWith('c') ? 'economics' : a.startsWith('g') ? 'engineering' : fail('Please choose g or c (or pass --section).');
 }
 let category = opts.category?.toLowerCase();
-if (section === 'finance') {
+if (section === 'economics') {
   if (category === 'theses' || category === 'writeup') category = 'thesis';
   if (category && !['technical', 'thesis'].includes(category)) fail('--category must be technical or thesis');
   if (!category) {
@@ -345,7 +345,7 @@ const front = [
   `description: ${yaml(description || 'TODO: one or two sentences for the card.')}`,
   `image: ${cover}`,
   `imageAlt: ${yaml(coverAlt)}`,
-  ...(section === 'finance' ? [`category: ${category}`] : []),
+  ...(section === 'economics' ? [`category: ${category}`] : []),
   'tags: []',
   'links: []',
   'draft: false',

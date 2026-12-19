@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site with two sections — **Engineering** and **Finance** (Technical Projects, Theses & Write-ups).
+Personal site with two sections — **Engineering** and **Economics** (Technical Projects, Theses & Write-ups).
 Built with [Astro](https://astro.build); hosted free on GitHub Pages.
 
 ## Add a post from a Word document (easiest)
@@ -14,7 +14,7 @@ Built with [Astro](https://astro.build); hosted free on GitHub Pages.
    - **Caption** style (References → Insert Caption) for a caption under a picture
    - Bullets, numbering, bold, italics, links, tables and the **Quote** style all carry over
 2. Save the .docx into the `drafts/` folder.
-3. Run `npm run import` and answer the questions (Engineering or Finance, and the finance category).
+3. Run `npm run import` and answer the questions (Engineering or Economics, and the economics category).
 4. Open the new file in `src/content/...`, check the description and add tags.
 5. Preview with `npm run dev`, then commit and push.
 
@@ -29,7 +29,7 @@ Large images are resized automatically.
 1. Put your image in `public/images/` (e.g. `public/images/my-robot.jpg`). Landscape images (around 16:10) look best.
 2. Copy a template from `templates/` into:
    - `src/content/engineering/` for engineering projects, or
-   - `src/content/finance/` for finance posts (set `category: technical` or `category: thesis`).
+   - `src/content/economics/` for economics posts (set `category: technical` or `category: thesis`).
 3. Rename the file — the filename becomes the URL (`my-robot.md` → `/engineering/my-robot/`).
 4. Fill in the fields at the top and write the article below in Markdown.
    To put a picture in the middle of the text, add `![description](/images/photo.jpg)` on its own line,

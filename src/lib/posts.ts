@@ -1,8 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { site } from '../site.config';
 
-export type Section = 'engineering' | 'finance';
-export type AnyPost = CollectionEntry<'engineering'> | CollectionEntry<'finance'>;
+export type Section = 'engineering' | 'economics';
+export type AnyPost = CollectionEntry<'engineering'> | CollectionEntry<'economics'>;
 
 /** Prefix a site path with the configured base (needed on GitHub Pages project sites). */
 export function url(path: string): string {
@@ -21,7 +21,7 @@ export function postUrl(post: AnyPost): string {
 }
 
 export function kicker(post: AnyPost): string {
-  if (post.collection === 'finance') return site.financeCategories[post.data.category].label;
+  if (post.collection === 'economics') return site.economicsCategories[post.data.category].label;
   return post.data.tags[0] ?? 'Engineering';
 }
 

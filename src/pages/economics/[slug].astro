@@ -4,7 +4,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts('finance');
+  const posts = await getPosts('economics');
   return posts.map((post) => {
     const same = posts.filter((p) => p.id !== post.id && p.data.category === post.data.category);
     const other = posts.filter((p) => p.id !== post.id && p.data.category !== post.data.category);

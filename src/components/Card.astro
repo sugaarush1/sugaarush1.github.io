@@ -22,7 +22,7 @@ const HeadingTag = variant === 'lead' ? 'h2' : 'h3';
     }
     <div class="card-body">
       <p class="meta">
-        {showSection && <span class="meta-section">{post.collection === 'engineering' ? 'Engineering' : 'Finance'}</span>}
+        {showSection && <span class="meta-section">{post.collection === 'engineering' ? 'Engineering' : 'Economics'}</span>}
         <span class="meta-kicker">{kicker(post)}</span>
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
       </p>
