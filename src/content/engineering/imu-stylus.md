@@ -26,9 +26,13 @@ I did the hardware solo: part selection, schematic, a two-layer layout with a 2.
 | Battery life | Several months | Replace the battery a few times a year at most |
 | Layers | Two | What the campus lab could make |
 
+<p><img src="/images/imu-stylus/05_barrel_concept.png" alt="3D concept of the board and coin cell inside a clear pen-sized barrel" width="347" height="680" style="display:block;width:150px;height:auto;margin-inline:auto"></p>
+
+<p class="caption">Early 3D concept: the board and coin cell inside a pen-sized barrel. The barrel set the 10 mm width limit.</p>
+
 ## Architecture
 
-A 3 V CR1025 coin cell powers a Renesas DA14531, a BLE SoC with a built-in buck converter. A Bosch BMA530 accelerometer (1.2 × 0.8 mm) talks to it over I²C and raises an interrupt line when new samples are ready, so the processor can sleep between reads. A 32 MHz crystal clocks the radio, and a 50 Ω trace feeds a ceramic chip antenna.
+A 3 V CR1025 coin cell powers a Renesas DA14531, a BLE SoC with a built-in buck converter. A Bosch BMA530 accelerometer (1.2 × 0.8 mm) talks to it over I²C and raises an interrupt line when new samples are ready, so the processor can sleep between reads. A 32 MHz crystal clocks the radio, and a 50 Ω trace feeds a ceramic chip antenna. A 2-pin header connects the battery, and a 4-pin header breaks out UART for programming.
 
 ![System block diagram](/images/imu-stylus/02_block_diagram.png)
 
@@ -88,7 +92,7 @@ The accelerometer accounts for 4.75 µA of that idle floor because it stays wire
 
 ## Next steps
 
-I'm waiting on a USB-to-UART adapter to program the boards. The bring-up plan checks for shorts, powers the board from a current-limited supply, confirms BLE advertising and the sensor's chip ID, then measures range at 1, 2 and 3 m and real sleep current. The firmware in C will batch several samples into each BLE packet to cut radio time. On the laptop side, software will remove the calibrated offset and gravity and integrate to strokes, resetting position each time the pen sits still.
+I'm waiting on a USB-to-UART adapter to program the boards through the 4-pin header. The bring-up plan checks for shorts, powers the board from a current-limited supply, confirms BLE advertising and the sensor's chip ID, then measures range at 1, 2 and 3 m and real sleep current. The firmware in C will batch several samples into each BLE packet to cut radio time. On the laptop side, software will remove the calibrated offset and gravity and integrate to strokes, resetting position each time the pen sits still.
 
 Double integration is the hard part. A 1 mg accelerometer bias turns into 4.9 mm of position error after one second and about 0.49 m after ten. Revision 2 will add a gyroscope or a tip switch so the firmware knows when the pen touches the surface.
 

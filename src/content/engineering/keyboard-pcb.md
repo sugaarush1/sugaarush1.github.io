@@ -5,6 +5,7 @@ description: "Schematic to fabricated board: a 60% layout in KiCad with a USB-C 
 image: /images/placeholders/keyboard-pcb.svg
 imageAlt: "Placeholder cover image"
 tags: [Electronics, PCB Design, KiCad]
+draft: true
 ---
 
 *Placeholder text — replace with your project write-up.*

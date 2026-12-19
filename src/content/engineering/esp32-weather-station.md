@@ -5,6 +5,7 @@ description: "Low-power sensor node that logs temperature, humidity and pressure
 image: /images/placeholders/esp32-weather-station.svg
 imageAlt: "Placeholder cover image"
 tags: [Embedded, IoT, ESP32]
+draft: true
 ---
 
 *Placeholder text — replace with your project write-up.*
