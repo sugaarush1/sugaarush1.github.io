@@ -18,8 +18,8 @@ const engineering = defineCollection({
   schema: common,
 });
 
-const finance = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/finance' }),
+const economics = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/economics' }),
   schema: common.extend({
     // technical = Technical Projects, thesis = Theses & Write-ups
     category: z.enum(['technical', 'thesis']),
@@ -27,4 +27,4 @@ const finance = defineCollection({
   }),
 });
 
-export const collections = { engineering, finance };
+export const collections = { engineering, economics };

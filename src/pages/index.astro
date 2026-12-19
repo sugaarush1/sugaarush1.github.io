@@ -5,20 +5,18 @@ import { site } from '../site.config';
 import { getPosts, url } from '../lib/posts';
 
 const eng = await getPosts('engineering');
-const fin = await getPosts('finance');
+const econ = await getPosts('economics');
 const columns = [
   { key: 'engineering', posts: eng },
-  { key: 'finance', posts: fin },
+  { key: 'economics', posts: econ },
 ] as const;
 ---
 
 <BaseLayout>
   <section class="wrap hero">
-    <p class="eyebrow mono"><span class="eyebrow-bar" aria-hidden="true"></span>{site.tagline}</p>
     <h1 class="hero-title">
-      Building things <em>&amp;</em> understanding what they’re worth.
+      building stuff.<br />studying markets.
     </h1>
-    <p class="hero-intro">{site.intro}</p>
   </section>
 
   <section class="wrap desks">

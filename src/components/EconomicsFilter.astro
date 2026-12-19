@@ -7,13 +7,13 @@ interface Props {
 }
 const { active } = Astro.props;
 const items = [
-  { key: 'all', label: 'All', href: url('/finance/') },
-  { key: 'technical', label: site.financeCategories.technical.label, href: url(`/finance/${site.financeCategories.technical.path}/`) },
-  { key: 'thesis', label: site.financeCategories.thesis.label, href: url(`/finance/${site.financeCategories.thesis.path}/`) },
+  { key: 'all', label: 'All', href: url('/economics/') },
+  { key: 'technical', label: site.economicsCategories.technical.label, href: url(`/economics/${site.economicsCategories.technical.path}/`) },
+  { key: 'thesis', label: site.economicsCategories.thesis.label, href: url(`/economics/${site.economicsCategories.thesis.path}/`) },
 ];
 ---
 
-<nav class="chips" aria-label="Finance categories">
+<nav class="chips" aria-label="Economics categories">
   {
     items.map((i) => (
       <a href={i.href} class:list={['chip', { active: active === i.key }]} aria-current={active === i.key ? 'page' : undefined}>

@@ -12,7 +12,7 @@ const { post, related } = Astro.props;
 const { title, description, image, imageAlt, date, tags, links } = post.data;
 const section = post.collection;
 const sectionTitle = site.sections[section].title;
-const ticker = post.collection === 'finance' ? post.data.ticker : undefined;
+const ticker = post.collection === 'economics' ? post.data.ticker : undefined;
 ---
 
 <BaseLayout title={title} description={description} section={section} image={image}>

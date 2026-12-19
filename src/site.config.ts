@@ -17,14 +17,14 @@ export const site = {
       navLabel: 'Projects',
       dek: 'Robotics, embedded systems, CAD and software — what I built, how it works, and what I learned.',
     },
-    finance: {
-      title: 'Finance',
-      tagline: 'Finance',
+    economics: {
+      title: 'Economics',
+      tagline: 'Economics',
       navLabel: 'Work',
       dek: 'Quantitative tools I’ve built and the investment theses behind the companies I follow.',
     },
   },
-  financeCategories: {
+  economicsCategories: {
     technical: { label: 'Technical Projects', path: 'technical' },
     thesis: { label: 'Theses & Write-ups', path: 'theses' },
   },

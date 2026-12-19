@@ -14,8 +14,8 @@
 
   --eng: #d4471a;      /* signal orange */
   --eng-soft: #f8e3d9;
-  --fin: #17694a;      /* ledger green */
-  --fin-soft: #dcebe3;
+  --econ: #17694a;      /* ledger green */
+  --econ-soft: #dcebe3;
 
   --accent: var(--ink);
   --accent-soft: #ebe7de;
@@ -41,8 +41,8 @@
     --rule-strong: #eeede9;
     --eng: #ff7b47;
     --eng-soft: #3a1f14;
-    --fin: #4fc493;
-    --fin-soft: #133325;
+    --econ: #4fc493;
+    --econ-soft: #133325;
     --accent-soft: #232327;
     color-scheme: dark;
   }
@@ -57,16 +57,16 @@
   --rule-strong: #eeede9;
   --eng: #ff7b47;
   --eng-soft: #3a1f14;
-  --fin: #4fc493;
-  --fin-soft: #133325;
+  --econ: #4fc493;
+  --econ-soft: #133325;
   --accent-soft: #232327;
   color-scheme: dark;
 }
 
 body[data-section='engineering'],
 .is-engineering { --accent: var(--eng); --accent-soft: var(--eng-soft); }
-body[data-section='finance'],
-.is-finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+body[data-section='economics'],
+.is-economics { --accent: var(--econ); --accent-soft: var(--econ-soft); }
 
 /* ==========================================================================
    Base
@@ -143,7 +143,7 @@ body[data-section] .tabs { background: color-mix(in srgb, var(--ink) 6%, transpa
 .tab:hover { color: var(--ink); }
 .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.35; transition: opacity 0.2s; }
 .tab-engineering .tab-dot { background: var(--eng); }
-.tab-finance .tab-dot { background: var(--fin); }
+.tab-economics .tab-dot { background: var(--econ); }
 .tab:hover .tab-dot { opacity: 1; }
 .tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--rule); }
 .tab.active .tab-dot { opacity: 1; }
@@ -325,10 +325,10 @@ body[data-section='home'] .hero .eyebrow { color: var(--ink-2); }
 .article-hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
 .article-hero figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
 
-/* Finance covers are real charts: show the whole chart (no crop) on a white panel that matches
+/* Economics covers are real charts: show the whole chart (no crop) on a white panel that matches
    the chart background, on cards and at the top of the article. SVG placeholders still fill the frame. */
-.is-finance .card-media img:not([src$='.svg']) { object-fit: contain; background: #fff; }
-body[data-section='finance'] .article-hero img { aspect-ratio: auto; max-height: 85vh; object-fit: contain; }
+.is-economics .card-media img:not([src$='.svg']) { object-fit: contain; background: #fff; }
+body[data-section='economics'] .article-hero img { aspect-ratio: auto; max-height: 85vh; object-fit: contain; }
 
 .article-grid {
   display: grid; grid-template-columns: 220px minmax(0, 680px); gap: clamp(32px, 6vw, 96px);
