@@ -8,6 +8,7 @@ tags: [Robotics, Controls, Arduino]
 links:
   - label: Source code
     url: https://github.com/
+draft: true
 ---
 
 *This is placeholder text. Replace it with the real story of your project.*

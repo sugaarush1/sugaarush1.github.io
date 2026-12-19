@@ -5,6 +5,7 @@ description: "A single-piece flexure gripper modeled in CAD, simulated in FEA an
 image: /images/placeholders/compliant-gripper.svg
 imageAlt: "Placeholder cover image"
 tags: [CAD, Mechanical, 3D Printing]
+draft: true
 ---
 
 *Placeholder text — replace with your project write-up.*

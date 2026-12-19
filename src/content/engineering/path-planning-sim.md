@@ -8,6 +8,7 @@ tags: [Software, Algorithms, Python]
 links:
   - label: GitHub repo
     url: https://github.com/
+draft: true
 ---
 
 *Placeholder text — replace with your project write-up.*
