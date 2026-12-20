@@ -6,7 +6,9 @@ image: /images/dealer-positioning-map/03_spx_gamma_profile.png
 imageAlt: "Total dealer gamma if SPX moved, from each day's positions. Spot sat below the gamma flip on 25 Nov (dealers short gamma) and above it on 30 Nov (long gamma)."
 category: technical
 tags: [Python, Options Pricing, Quant, Streamlit, NumPy]
-links: []
+links:
+  - label: Live demo (runs on my laptop, so it may be offline)
+    url: https://sugaarush-laptop.taile4c0b3.ts.net/
 draft: false
 ---
 

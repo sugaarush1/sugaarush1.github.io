@@ -6,7 +6,9 @@ image: /images/options-toolkit/heatmap.png
 imageAlt: "P&L of a 760/770 bull call spread (x2) on SPY, 30 days out, across stock price and change in implied vol."
 category: technical
 tags: [Python, Options Pricing, Streamlit, NumPy, Optimization]
-links: []
+links:
+  - label: Live demo (runs on my laptop, so it may be offline)
+    url: https://sugaarush-laptop.taile4c0b3.ts.net:8443/
 draft: false
 ---
 
