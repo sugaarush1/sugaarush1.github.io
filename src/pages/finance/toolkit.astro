@@ -1,0 +1,45 @@
+---
+// Private shortcut: /finance/toolkit forwards to the Options Toolkit running on my own PC
+// (started at login by the toolkit's launcher, listening on http://localhost:8502).
+// Nothing on the site links here and search engines are told not to index it.
+// On any other computer it just fails to connect, because there is no app at their localhost.
+const target = 'http://localhost:8502/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>Options Toolkit</title>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #111113;
+        color: #eeede9;
+      }
+      main { max-width: 32rem; padding: 2rem; }
+      a { color: #ff6b6b; }
+      p.note { color: #b3b2ad; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Opening the <a href={target}>Options Toolkit</a> on this PC…</p>
+      <p class="note">
+        If the browser says it can't connect, the toolkit isn't running. Double-click
+        “Options Toolkit” on the desktop, then reload this page.
+      </p>
+    </main>
+  </body>
+</html>
